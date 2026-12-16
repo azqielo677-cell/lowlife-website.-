@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOWLIFE — an open-world crime story by OneManArmy Studios</title>
+<meta name="description" content="LOWLIFE is an open-world action-adventure by OneManArmy Studios. After his first robbery, Dame Cole leaves Redmont to start over. The past follows.">
+<meta name="theme-color" content="#110f0c">
+<meta property="og:title" content="LOWLIFE">
+<meta property="og:description" content="An open-world crime story set in small-town America.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23110f0c'/%3E%3Cpath d='M9 5h6v17h9v5H9z' fill='%23d9d3c5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://commons.wikimedia.org">
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,600;0,800;0,900;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Tokens ===== */
+:root{
+  --ink:#110f0c;
+  --paper:#d9d3c5;
+  --fade:#969187;
+  --brown:#5a4434;
+  --red:#7e1d19;
+  --display:"Alumni Sans","Oswald","Arial Narrow",Impact,sans-serif;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:400 1.0625rem/1.7 var(--serif);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--paper);outline-offset:4px;box-shadow:0 0 0 6px var(--red)}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:.9;text-transform:uppercase}
+h2{font-size:clamp(3.2rem,9vw,8.5rem);overflow-wrap:break-word}
+section[id]{scroll-margin-top:64px}
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);color:var(--ink);padding:10px 16px;z-index:100}
+.skip:focus{left:10px;top:10px}
+
+/* Film grain over the whole page */
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Photos */
+.ph{position:relative;overflow:hidden;background:linear-gradient(170deg,#3a332b,#1d1915 60%,#2b211a)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) sepia(.22) contrast(1.08) brightness(.86)}
+.ph.broken img{visibility:hidden}
+.ph.broken::after{content:attr(data-label);position:absolute;inset:14px;border:1px dashed #969187;display:grid;place-items:center;text-align:center;padding:16px;font:600 1.3rem/1.2 var(--display);color:var(--fade)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;
+  font:800 1.35rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  border:2px solid var(--paper);transition:background .2s,color .2s,border-color .2s}
+.btn-solid{background:var(--paper);color:var(--ink)}
+.btn-solid:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+.btn-line:hover{background:var(--paper);color:var(--ink)}
+.play-ico{width:0;height:0;border-left:11px solid currentColor;border-block:7px solid transparent}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background .3s}
+.top.scrolled,.top.open{background:var(--ink);box-shadow:0 1px 0 #d9d3c522}
+.brand{font:900 2rem/1 var(--display);text-decoration:none}
+.nav{display:flex;gap:30px}
+.nav a{font:600 1.2rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current="true"]{border-color:var(--red)}
+.tools{display:flex;align-items:center;gap:10px}
+.lang,.burger{font:800 1.15rem/1 var(--display);min-width:44px;height:36px;border:1px solid #d9d3c566}
+.burger{display:none;padding:0 14px;text-transform:uppercase}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:100px var(--pad) 28px;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2}
+.hero .ph img{filter:grayscale(.45) sepia(.4) contrast(1.15) brightness(.66);animation:drift 24s ease-out both}
+.hero .ph.broken::after{display:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,#110f0cb3 0,transparent 30%,#110f0c55 55%,var(--ink) 98%),linear-gradient(90deg,#110f0ccc,transparent 70%)}
+.logo{width:100%;max-width:1500px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+.logo svg{display:block;width:100%;height:auto;max-height:52vh;fill:currentColor}
+.logo text{font:900 400px var(--display)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:26px;padding-top:24px;border-top:6px solid var(--red)}
+.tagline{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.5;max-width:30ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-foot{margin-top:26px;font:italic 600 1.2rem/1 var(--display);letter-spacing:.04em;color:var(--fade)}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+/* Story */
+.story{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1fr 1fr}
+.story-copy{padding:clamp(70px,9vw,150px) var(--pad)}
+.story h2{margin-bottom:36px}
+.story-copy p{max-width:52ch;margin-bottom:1.2em}
+.story .lead::first-letter{float:left;font:900 5.4rem/.8 var(--display);padding:6px 12px 0 0;color:var(--red)}
+.quote{margin:44px 0 0;font:italic 600 clamp(2rem,3.6vw,3.2rem)/1.05 var(--display);color:var(--brown);border-left:6px solid var(--red);padding-left:22px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin-top:44px;border-top:2px solid var(--ink);padding-top:18px;font-size:.95rem}
+.facts dt{font-weight:700}
+.story-pic{min-height:520px}
+.story-pic figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);padding:10px 18px;font:italic .9rem var(--serif)}
+
+/* World */
+.world-head{padding:clamp(80px,10vw,160px) var(--pad) 50px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.world-head p{max-width:40ch;color:var(--fade)}
+.town{position:relative}
+.town .ph{height:min(88vh,860px);min-height:460px}
+.town-info{position:relative;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;padding:0 var(--pad) 40px}
+.sign{margin-top:-90px;background:var(--paper);color:var(--ink);padding:10px;transform:rotate(-1.2deg);box-shadow:0 18px 40px #0009}
+.sign div{border:4px solid var(--ink);padding:18px clamp(22px,4vw,54px) 14px;text-align:center}
+.sign h3{font-size:clamp(4rem,9vw,8rem)}
+.sign span{display:block;font:800 1.3rem/1 var(--display);letter-spacing:.3em;margin-top:6px}
+.town-text{padding-top:36px;max-width:56ch}
+.town-text strong{display:block;font:600 2rem/1.1 var(--display);margin-bottom:12px}
+.town.flip .town-info{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.town.flip .sign{order:2;transform:rotate(1.2deg)}
+.town.flip .town-text{justify-self:end}
+.road{display:flex;align-items:center;gap:20px;padding:50px var(--pad);color:var(--fade);font:italic 600 1.5rem/1.2 var(--display)}
+.road::before,.road::after{content:"";flex:1;height:4px;background:repeating-linear-gradient(90deg,#96918788 0 34px,transparent 34px 60px)}
+
+/* Gameplay */
+.game{background:var(--brown);padding:clamp(80px,10vw,150px) var(--pad)}
+.game
+.game{background:var(--brown);padding:clamp(80px,10vw,150px) var(--pad)}
+.game h2{margin-bottom:56px;max-width:12ch}
+.game-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:start}
+.feature{border-top:2px solid #d9d3c555}
+.feature:last-child{border-bottom:2px solid #d9d3c555}
+.feature>button{width:100%;text-align:left;padding:18px 0;font:900 clamp(2rem,3.8vw,3.4rem)/1 var(--display);text-transform:uppercase;color:#d9d3c5aa;transition:color .2s,padding .25s}
+.feature>button:hover{color:var(--paper)}
+.feature>button[aria-expanded="true"]{color:var(--paper);padding-left:22px;box-shadow:inset 8px 0 var(--red)}
+.feature-body{display:none;padding:0 0 24px 22px;max-width:46ch}
+.feature.on .feature-body{display:block}
+.feature-body .ph{display:none;aspect-ratio:4/3;margin-bottom:16px}
+.stage{position:sticky;top:96px;aspect-ratio:4/3;border:12px solid var(--paper);box-shadow:0 30px 60px #0007}
+.stage .ph{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.stage .ph.on{opacity:1}
+
+/* ===== Media ===== */
+.media{padding:clamp(80px,10vw,150px) var(--pad)}
+.screen{position:relative;margin:44px 0 110px;aspect-ratio:21/9;background:#000}
+.screen .ph,.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .ph img{filter:grayscale(.7) sepia(.25) brightness(.45)}
+.screen-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px}
+.playbtn{width:96px;height:96px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .2s}
+.playbtn:hover{transform:scale(1.08)}
+.playbtn .play-ico{border-left-width:28px;border-block-width:18px;margin-left:8px}
+.screen-ui p{font:800 clamp(1.6rem,3vw,2.6rem)/1 var(--display);text-transform:uppercase}
+.screen.playing .screen-ui,.screen.playing .ph{display:none}
+.gallery-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.gallery-head h3{font-size:clamp(2.4rem,5vw,4rem)}
+.gallery-head p{color:var(--fade);font-size:.95rem}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,19vw,300px);gap:10px}
+.shot{display:block;padding:0;text-align:left;position:relative}
+.shot .ph{position:absolute;inset:0}
+.shot img{transition:filter .35s,transform .6s}
+.shot:hover img{filter:none;transform:scale(1.03)}
+.shot:nth-child(1){grid-column:span 8;grid-row:span 2}
+.shot:nth-child(2){grid-column:span 4;grid-row:span 2}
+.shot:nth-child(3){grid-column:span 5}
+.shot:nth-child(4){grid-column:span 3}
+.shot:nth-child(5){grid-column:span 4}
+dialog{margin:auto;border:0;background:var(--ink);color:var(--paper);max-width:min(1200px,94vw);padding:10px}
+dialog::backdrop{background:#060504ee}
+dialog img{max-height:76vh;margin:auto}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px}
+.lb-bar button{font:800 1.2rem/1 var(--display);text-transform:uppercase;min-height:44px;padding:0 14px;border:1px solid #d9d3c566}
+
+/* ===== Studio ===== */
+.studio{background:var(--paper);color:var(--ink);padding:clamp(90px,12vw,180px) var(--pad)}
+.studio h2{max-width:1300px}
+.studio svg{display:block;width:100%;height:auto;fill:currentColor}
+.studio text{font:900 320px var(--display)}
+.studio rect{fill:var(--red)}
+.studio p{margin-top:40px;max-width:44ch;font-size:1.25rem}
+
+/* ===== Footer ===== */
+footer{padding:70px var(--pad) 40px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;border-bottom:1px solid #d9d3c533;padding-bottom:30px}
+.foot-logo{font:900 clamp(4rem,10vw,8rem)/.8 var(--display)}
+.credits{margin-top:24px;color:var(--fade);font-size:.85rem;max-width:80ch}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{position:absolute;top:64px;left:0;right:0;height:calc(100svh - 64px);flex-direction:column;gap:6px;background:var(--ink);padding:30px var(--pad);display:none}
+  .top.open .nav{display:flex}
+  .nav a{font-size:3rem;font-weight:900;align-self:flex-start}
+  .story,.game-grid{grid-template-columns:minmax(0,1fr)}
+  .story-pic{min-height:0;aspect-ratio:4/3}
+  .town .ph{height:62svh;min-height:360px}
+  .town-info,.town.flip .town-info{grid-template-columns:minmax(0,1fr)}
+  .sign,.town.flip .sign{order:0;justify-self:start;margin-top:-60px}
+  .town.flip .town-text{justify-self:start}
+  .town-text{padding-top:4px}
+  .sign{max-width:100%}
+  .sign div{padding-inline:18px}
+  .sign h3{font-size:clamp(2.6rem,14vw,5rem)}
+  .stage{display:none}
+  .feature.on .feature-body .ph{display:block}
+  .screen{aspect-ratio:4/3;margin-bottom:70px}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:42vw}
+  .shot:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .shot:nth-child(1){grid-column:span 2;grid-row:span 1;}
+}
+@media (max-width:560px){
+  .actions,.btn{width:100%}
+  .hero-row{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story" data-ru="К содержанию">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#home">LOWLIFE</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#story" data-ru="Игра">The game</a>
+    <a href="#world" data-ru="Мир">The world</a>
+    <a href="#gameplay" data-ru="Геймплей">Gameplay</a>
+    <a href="#media" data-ru="Медиа">Media</a>
+    <a href="#studio" data-ru="Студия">Studio</a>
+  </nav>
+  <div class="tools">
+    <button class="lang" type="button" id="lang" aria-label="Переключить на русский">RU</button>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" data-ru="Меню">Menu</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="ph" data-label="Hero image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Main_Street_in_Fowler,_Colorado_LCCN2015632778.tif?width=1920" alt="Main street of a small American town" fetchpriority="high"></div>
+  <h1 class="logo rise" aria-label="LOWLIFE"><svg viewBox="0 0 1000 330" aria-hidden="true"><text x="0" y="318" textLength="1000" lengthAdjust="spacingAndGlyphs">LOWLIFE</text></svg></h1>
+  <div class="hero-row rise d1">
+    <p class="tagline" data-ru="Один ограбленный город позади. Прошлое едет следом.">One robbery behind him. A new town ahead. The past knows the way.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="#story" data-ru="Об игре">Discover the game</a>
+      <a class="btn btn-line" href="#trailer" id="heroTrailer"><i class="play-ico" aria-hidden="true"></i><span data-ru="Смотреть трейлер">Watch trailer</span></a>
+    </div>
+  </div>
+  <p class="hero-foot rise d3" data-ru="Игра студии OneManArmy Studios">A game by OneManArmy Studios</p>
+</section>
+
+<section class="story" id="story">
+  <div class="story-copy">
+    <h2 data-ru="Начать<br>заново">Starting<br>over</h2>
+    <p class="lead" data-ru="Всё началось с первого ограбления. После него Дэйм Кол собирает то немногое, что у него есть, и уезжает из Редмонта.">It began with a first robbery. When it was over, Dame Cole packed what little he had and drove out of Redmont.</p>
+    <p data-ru="Другой город, другие лица, шанс стать кем-то ещё. Но прошлое не остаётся за чертой города. Оно возвращается понемногу и приносит с собой счёт за каждое принятое решение.">A different town, different faces, a chance to be somebody else. But the past doesn't stop at the city limit. It comes back a little at a time, and it brings the bill for every choice he made.</p>
+    <p class="quote" data-ru="Из города можно уехать. От того, что ты сделал, — нет.">You can leave a town. You can't leave what you did there.</p>
+    <dl class="facts">
+      <dt data-ru="Жанр">Genre</dt><dd data-ru="Приключенческий экшен с открытым миром">Open-world action-adventure</dd>
+      <dt data-ru="Герой">Protagonist</dt><dd data-ru="Дэйм Кол">Dame Cole</dd>
+      <dt data-ru="Места">Setting</dt><dd data-ru="Редмонт и Харлоу">Redmont and Harlow</dd>
+      <dt data-ru="Студия">Developer</dt><dd>OneManArmy Studios</dd>
+    </dl>
+  </div>
+  <figure class="story-pic ph" data-label="Story image">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/English_Motel,_Amarillo,_Texas_LCCN2017710320.tif?width=1280" alt="An old roadside motel" loading="lazy">
+    <figcaption data-ru="Номер на одну ночь. Потом ещё на одну.">A room for one night. Then another.</figcaption>
+  </figure>
+</section>
+
+<section id="world">
+  <div class="world-head">
+    <h2 data-ru="Два города">Two towns</h2>
+    <p data-ru="Никаких небоскрёбов. Главная улица, заправка, мотель у шоссе и люди, которые всё замечают.">No skyscrapers. A main street, a gas station, a motel by the highway and people who notice everything.</p>
+  </div>
+  <article class="town">
+    <div class="ph" data-label="Redmont image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gas_station_(1926),_angle_II,_Main_%26_Market,_Glen_Elder,_Kansas_LOC_37143803903.jpg?width=1280" alt="Old gas station on a small-town corner" loading="lazy"></div>
+    <div class="town-info">
+      <div class="sign"><div><h3>Redmont</h3><span data-ru="ГРАНИЦА ГОРОДА">CITY LIMIT</span></div></div>
+      <p class="town-text"><strong data-ru="Там, откуда он уехал">Where he came from</strong><span data-ru="Знакомые перекрёстки, выцветшие вывески и магазин, где тебя знают по имени. Для Дэйма здесь всё кончилось одним ограблением. Для Редмонта — ещё нет.">Familiar corners, sun-bleached signs and a store where they know your name. For Dame, it all ended here with one robbery. Redmont isn't done with it yet.</span></p>
+    </div>
+  </article>
+  <div class="road" data-ru="Дорога между ними короче, чем кажется">The road between them is shorter than it looks</div>
+  <article class="town flip">
+    <div class="ph" data-label="Harlow image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Del_Camino_Motel,_El_Paso,_Texas_LCCN2017710406.tif?width=1920" alt="Motel beside a quiet road" loading="lazy"></div>
+    <div class="town-info">
+      <div class="sign"><div><h3>Harlow</h3><span data-ru="ГРАНИЦА ГОРОДА">CITY LIMIT</span></div></div>
+      <p class="town-text"><strong data-ru="Там, где он начинает заново">Where he starts again</strong><span data-ru="Тихие улицы, мигающий неон и мотель, где не задают лишних вопросов. Здесь Дэйма никто не знает. Пока.">Quiet streets, stuttering neon and a motel that doesn't ask questions. Nobody here knows Dame. Yet.</span></p>
+    </div>
+  </article>
+</section>
+
+<section class="game" id="gameplay">
+  <h2 data-ru="Жизнь по обе стороны закона">Life on both sides of the law</h2>
+  <div class="game-grid">
+    <div id="features">
+      <div class="feature on">
+        <button type="button" aria-expanded="true" data-ru="Открытый мир">Open world</button>
+        <div class="feature-body"><div class="ph" data-label="Open world"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cabins,_Mount_Vernon,_Missouri_LCCN2017710220.tif?width=1280" alt="" loading="lazy"></div><p data-ru="Маленькие города и дороги между ними открыты для тебя. Иди по сюжету или сверни туда, куда он не ведёт.">Small towns and the roads between them are yours. Follow the story, or turn off where it doesn't lead.</p></div>
+      </div>
+      <div class="feature">
+        <button type="button" aria-expanded="false" data-ru="Криминальная история">A crime story</button>
+        <div class="feature-body"><div class="ph" data-label="Crime story"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Modern_Diner,_diagonal_front_detail,_Dexter_Avenue,_Pawtucket,_Rhode_Island_LOC_24895037808.jpg?width=1280" alt="" loading="lazy"></div><p data-ru="Одно ограбление тянет за собой всё остальное. Решения Дэйма не забываются, и их последствия находят его.">One robbery drags everything else behind it. Dame's decisions aren't forgotten, and their consequences find him.</p></div>
+      </div>
+      <div class="feature">
+        <button type="button" aria-expanded="false" data-ru="Исследование городов">Explore the towns</button>
+        <div class="feature-body"><div class="ph" data-label="Exploration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shell_Gas_sign_and_general_store,_Olivebridge,_New_York_LOC_38290233531.jpg?width=960" alt="" loading="lazy"></div><p data-ru="Редмонт и Харлоу стоит пройти пешком: задние дворы, придорожные магазины, пустые парковки.">Redmont and Harlow reward a slow walk: back lots, roadside stores, empty parking lots.</p></div>
+      </div>
+      <div class="feature">
+        <button type="button" aria-expanded="false" data-ru="Люди и отношения">People and ties</button>
+        <div class="feature-body"><div class="ph" data-label="Characters"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elm_Diner,_Kingston,_New_York_LCCN2017709120.tif?width=1280" alt="" loading="lazy"></div><p data-ru="Новые знакомые могут стать опорой или проблемой. С каждым из них у Дэйма своя история.">New acquaintances can become a lifeline or a problem. Dame builds a different history with each of them.</p></div>
+      </div>
+      <div class="feature">
+        <button type="button" aria-expanded="false" data-ru="Свобода действий">Freedom to act</button>
+        <div class="feature-body"><div class="ph" data-label="Freedom"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rube_%26_Sons_Shell_gas_station,_front_view,_Route_9,_Kingston,_New_York_LOC_37765495516.jpg?width=1280" alt="" loading="lazy"></div><p data-ru="Как действовать и чем заняться дальше, решаешь ты. Жить с этим придётся Дэйму.">How to act and what to do next is your call. Dame is the one who has to live with it.</p></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="ph on" data-label="Open world"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cabins,_Mount_Vernon,_Missouri_LCCN2017710220.tif?width=1280" alt="" loading="lazy"></div>
+      <div class="ph" data-label="Crime story"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Modern_Diner,_diagonal_front_detail,_Dexter_Avenue,_Pawtucket,_Rhode_Island_LOC_24895037808.jpg?width=1280" alt="" loading="lazy"></div>
+      <div class="ph" data-label="Exploration"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shell_Gas_sign_and_general_store,_Olivebridge,_New_York_LOC_38290233531.jpg?width=960" alt="" loading="lazy"></div>
+      <div class="ph" data-label="Characters"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elm_Diner,_Kingston,_New_York_LCCN2017709120.tif?width=1280" alt="" loading="lazy"></div>
+      <div class="ph" data-label="Freedom"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rube_%26_Sons_Shell_gas_station,_front_view,_Route_9,_Kingston,_New_York_LOC_37765495516.jpg?width=1280" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="media" id="media">
+  <h2 data-ru="Медиа">Media</h2>
+  <div class="screen" id="trailer">
+    <div class="ph" data-label=""><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Space_Age_Lodge_sign,_Gila_Bend,_Arizona_LCCN2017703537_(restored).jpg?width=1280" alt="" loading="lazy"></div>
+    <div class="screen-ui">
+      <button class="playbtn" type="button" id="play" aria-label="Play trailer"><i class="play-ico" aria-hidden="true"></i></button>
+      <p id="trailerText" role="status" data-ru="Трейлер LOWLIFE">LOWLIFE trailer</p>
+    </div>
+  </div>
+  <div class="gallery-head">
+    <h3 data-ru="Скриншоты">Screenshots</h3>
+    <p data-ru="Временные фотографии, не кадры из игры.">Temporary photographs, not game footage.</p>
+  </div>
+  <div class="gallery" id="gallery">
+    <button class="shot" type="button" aria-label="Open image 1"><span class="ph" data-label="Screenshot 1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elm_Diner,_Kingston,_New_York_LCCN2017709120.tif?width=1280" alt="Roadside diner" loading="lazy"></span></button>
+    <button class="shot" type="button" aria-label="Open image 2"><span class="ph" data-label="Screenshot 2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Evergreen_Gables_Motel_sign,_Idaho_Falls,_Idaho_LCCN2017710506.tif?width=960" alt="Motel sign" loading="lazy"></span></button>
+    <button class="shot" type="button" aria-label="Open image 3"><span class="ph" data-label="Screenshot 3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cabins,_Mount_Vernon,_Missouri_LCCN2017710220.tif?width=1280" alt="Roadside cabins" loading="lazy"></span></button>
+    <button class="shot" type="button" aria-label="Open image 4"><span class="ph" data-label="Screenshot 4"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phillips_66_gas_pumps,_Winchester,_Idaho_LCCN2017703785.tif?width=960" alt="Old gas pumps" loading="lazy"></span></button>
+    <button class="shot" type="button" aria-label="Open image 5"><span class="ph" data-label="Screenshot 5"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/English_Motel,_Amarillo,_Texas_LCCN2017710320.tif?width=1280" alt="Motel by the road" loading="lazy"></span></button>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <h2 aria-label="OneManArmy Studios"><svg viewBox="0 0 1000 540" aria-hidden="true"><text x="0" y="250" textLength="1000" lengthAdjust="spacingAndGlyphs">ONEMAN</text><text x="0" y="530" textLength="680" lengthAdjust="spacingAndGlyphs">ARMY</text><rect x="710" y="494" width="290" height="36"/></svg></h2>
+  <p data-ru="OneManArmy Studios — независимая игровая студия, создающая собственные проекты. LOWLIFE — одна из таких историй.">OneManArmy Studios is an independent game studio making its own projects. LOWLIFE is its story of a man who tried to leave.</p>
+</section>
+</main>
+
+<footer>
+  <div class="foot-top">
+    <p class="foot-logo">LOWLIFE</p>
+    <a class="btn btn-line" href="#home" data-ru="Наверх">Back to top</a>
+  </div>
+  <p class="credits">© <span id="year">2026</span> OneManArmy Studios.</p>
+  <p class="credits" data-ru="Временные фотографии: архивы Джона Марголиса и Кэрол М. Хайсмит, Библиотека Конгресса США, через Wikimedia Commons.">Temporary photography: John Margolies and Carol M. Highsmith archives, Library of Congress, via Wikimedia Commons.</p>
+</footer>
+
+<dialog id="lightbox" aria-label="Image viewer">
+  <img id="lbImg" src="data:," alt="">
+  <div class="lb-bar">
+    <button type="button" id="prev" data-ru="Назад">Previous</button>
+    <button type="button" id="close" data-ru="Закрыть">Close</button>
+    <button type="button" id="next" data-ru="Дальше">Next</button>
+  </div>
+</dialog>
+
+<script>
+/* ===== SETTINGS =====
+   TRAILER: a YouTube video ID or a path to a video file.
+*/
+const TRAILER = "";
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let ru = false;
+
+/* Image fallback */
+$$('.ph img').forEach(img => {
+  const fail = () => img.parentElement.classList.add('broken');
+  if (img.complete && !img.naturalWidth) fail();
+  img.addEventListener('error', fail);
+});
+
+/* Header and mobile menu */
+const top_ = $('#top'), burger = $('#burger');
+const onScroll = () => top_.classList.toggle('scrolled', scrollY > 30);
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+function menu(open){
+  top_.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+burger.addEventListener('click', () => menu(!top_.classList.contains('open')));
+$$('#nav a, .brand').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') menu(false);
+});
+matchMedia('(min-width:901px)').addEventListener('change', () => menu(false));
+
+/* Current section in the navigation */
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$('#nav a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+  }), {rootMargin:'-45% 0px -54% 0px'});
+  $$('main section[id]').forEach(s => spy.observe(s));
+}
+
+/* Gameplay index */
+const features = $$('.feature'), frames = $$('#stage .ph');
+
+features.forEach((f, i) => f.querySelector('button').addEventListener('click', () => {
+  features.forEach((x, n) => {
+    x.classList.toggle('on', n === i);
+    x.querySelector('button').setAttribute('aria-expanded', n === i);
+    frames[n].classList.toggle('on', n === i);
+  });
+}));
+
+/* Trailer */
+function playTrailer(){
+  const box = $('#trailer');
+  if (box.classList.contains('playing')) return;
+
+  if (!TRAILER) {
+    $('#trailerText').textContent = ru ? 'Трейлер ещё не опубликован' : "The trailer isn't out yet";
+    return;
+  }
+
+  let el;
+
+  if (/\.(mp4|webm)$/i.test(TRAILER)) {
+    el = document.createElement('video');
+    el.src = TRAILER;
+    el.controls = true;
+    el.autoplay = true;
+    el.playsInline = true;
+  } else {
+    el = document.createElement('iframe');
+    el.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(TRAILER) + '?autoplay=1&rel=0';
+    el.title = 'LOWLIFE trailer';
+    el.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+  }
+
+  box.appendChild(el);
+  box.classList.add('playing');
+}
+
+$('#play').addEventListener('click', playTrailer);
+$('#heroTrailer').addEventListener('click', playTrailer);
+
+/* Lightbox */
+const box = $('#lightbox'), lbImg = $('#lbImg'), shots = $$('.shot img');
+let current = 0;
+
+function show(i){
+  current = (i + shots.length) % shots.length;
+  lbImg.src = shots[current].src;
+  lbImg.alt = shots[current].alt;
+}
+
+$$('.shot').forEach((b, i) => b.addEventListener('click', () => {
+  show(i);
+  box.showModal();
+}));
+
+$('#prev').addEventListener('click', () => show(current - 1));
+$('#next').addEventListener('click', () => show(current + 1));
+$('#close').addEventListener('click', () => box.close());
+box.addEventListener('click', e => {
+  if (e.target === box) box.close();
+});
+
+box.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
+});
+
+/* EN / RU */
+const texts = $$('[data-ru]');
+texts.forEach(el => el.dataset.en = el.innerHTML);
+
+function setLang(toRu){
+  ru = toRu;
+  texts.forEach(el => el.innerHTML = ru ? el.dataset.ru : el.dataset.en);
+  document.documentElement.lang = ru ? 'ru' : 'en';
+  $('#lang').textContent = ru ? 'EN' : 'RU';
+  $('#lang').setAttribute('aria-label', ru ? 'Switch to English' : 'Переключить на русский');
+
+  try {
+    localStorage.setItem('lowlife-lang', ru ? 'ru' : 'en');
+  } catch(e) {}
+}
+
+$('#lang').addEventListener('click', () => setLang(!ru));
+
+try {
+  if (localStorage.getItem('lowlife-lang') === 'ru') setLang(true);
+} catch(e) {}
+
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
