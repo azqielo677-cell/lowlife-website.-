@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="LOWLIFE — приключенческий экшен с открытым миром от OneManArmy Studios. США, 1998 год.">
+<title>LOWLIFE — OneManArmy Studios</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg: #11110f;
+    --paper: #deddd5;
+    --white: #f0efe8;
+    --muted: #898980;
+    --line: #34342e;
+    --olive: #77775c;
+    --orange: #b66c43;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+/* TEXTURE */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .15;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+header {
+    height: 76px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+    background: rgba(17,17,15,.95);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #aaa99f;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+        linear-gradient(90deg, rgba(17,17,15,.98), rgba(17,17,15,.65) 60%, rgba(17,17,15,.3)),
+        linear-gradient(0deg, #11110f 0%, transparent 45%),
+        radial-gradient(ellipse at 75% 45%, #444438 0%, #24241f 35%, #11110f 75%);
+}
+
+/* Позже сюда можно поставить настоящий арт игры */
+
+.hero::after {
+    content: "1998";
+    position: absolute;
+    right: -15px;
+    bottom: -85px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(200px, 35vw, 480px);
+    font-weight: 900;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 100px 0;
+}
+
+.eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(90px, 19vw, 190px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: .78;
+    margin-left: -8px;
+}
+
+.hero h1 span {
+    display: block;
+}
+
+.hero-description {
+    max-width: 490px;
+    color: #c0bfb5;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .25s;
+}
+
+.button-primary {
+    background: var(--paper);
+    color: #11110f;
+}
+
+.button-primary:hover {
+    background: var(--orange);
+    color: white;
+}
+
+.button-outline {
+    border: 1px solid #696960;
+}
+
+.button-outline:hover {
+    background: white;
+    color: black;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* INFO STRIP */
+
+.info-strip {
+    border-bottom: 1px solid var(--line);
+    padding: 25px 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.info-item {
+    padding: 5px 25px;
+    border-right: 1px solid var(--line);
+}
+
+.info-item:first-child {
+    padding-left: 0;
+}
+
+.info-item:last-child {
+    border: none;
+}
+
+.info-item small {
+    display: block;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.info-item strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 110px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.section-number {
+    font-family: 'Space Mono', monospace;
+    color: var(--orange);
+    font-size: 11px;
+}
+
+.section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(45px, 8vw, 82px);
+    line-height: .95;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.about-lead {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.about-lead span {
+    color: var(--orange);
+}
+
+.about-text {
+    color: #aaa99f;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.about-text p + p {
+    margin-top: 20px;
+}
+
+/* CHAPTERS */
+
+.chapters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.chapter {
+    min-height: 390px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    background: #24241f;
+    border: 1px solid var(--line);
+}
+
+.chapter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.9), transparent 80%);
+    pointer-events: none;
+}
+
+.chapter-one {
+    background:
+        linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,.1)),
+        radial-gradient(ellipse at 60% 30%, #66654c, #292b22 65%);
+}
+
+.chapter-two {
+    background:
+        linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,.1)),
+        radial-gradient(ellipse at 60% 30%, #555047, #242321 65%);
+}
+
+.chapter-content,
+.chapter-top {
+    position: relative;
+    z-index: 2;
+}
+
+.chapter-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #c0bfb5;
+}
+
+.chapter h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.chapter p {
+    color: #c2c1b8;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 390px;
+}
+
+/* GAMEPLAY */
+
+.gameplay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.gameplay-item {
+    border-top: 1px solid #55554b;
+    padding-top: 20px;
+}
+
+.gameplay-item small {
+    font-family: 'Space Mono', monospace;
+    color: var(--orange);
+    font-size: 10px;
+}
+
+.gameplay-item h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 29px;
+    text-transform: uppercase;
+    margin: 15px 0 10px;
+}
+
+.gameplay-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* MEDIA */
+
+.media-main {
+    aspect-ratio: 16/9;
+    background:
+        linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,.1)),
+        #292923;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.media-main span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #aaa99f;
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    aspect-ratio: 16/10;
+    background: #292923;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+}
+
+/* STUDIO */
+
+.studio {
+    background: var(--paper);
+    color: #171713;
+}
+
+.studio .section-number {
+    color: #8d5134;
+}
+
+.studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.studio-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(55px, 9vw, 105px);
+    line-height: .8;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+}
+
+.studio-logo span {
+    display: block;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-top: 15px;
+}
+
+.studio-description {
+    color: #4e4e47;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.studio-description strong {
+    color: #171713;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 0;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+}
+
+.footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+    header {
+        height: 65px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 8px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .hero h1 {
+        font-size: clamp(85px, 22vw, 130px);
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        font-size: 7px;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .section-top {
+        margin-bottom: 30px;
+    }
+
+    .about-grid,
+    .studio-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .chapters {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter {
+        min-height: 330px;
+    }
+
+    .gameplay-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info-item {
+        padding: 5px 10px;
+    }
+
+    .info-item strong {
+        font-size: 17px;
+    }
+
+    .info-item small {
+        font-size: 7px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 370px) {
+    .nav-links {
+        gap: 8px;
+        font-size: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="brand">ONE<span>/</span>MAN</a>
+
+        <nav class="nav-links">
+            <a href="#about">Об игре</a>
+            <a href="#world">Мир</a>
+            <a href="#media">Медиа</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="container hero-content">
+
+        <div class="eyebrow">
+            OneManArmy Studios presents
+        </div>
+
+        <h1>
+            LOW<span>LIFE.</span>
+        </h1>
+
+        <p class="hero-description">
+            США, 1998 год. Иногда, чтобы начать новую жизнь,
+            приходится оставить старую далеко позади.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#about" class="button button-primary">
+                Об игре
+            </a>
+
+            <a href="#media" class="button button-outline">
+                Смотреть материалы
+            </a>
+        </div>
+
+    </div>
+
+    <div class="container hero-bottom">
+        <span>UNITED STATES OF AMERICA</span>
+        <span>1998 — REDMONT / HARLOW</span>
+    </div>
+</div>
+
+<!-- INFO -->
+
+<div class="info-strip">
+    <div class="container info-grid">
+
+        <div class="info-item">
+            <small>Жанр</small>
+            <strong>Приключенческий экшен</strong>
+        </div>
+
+        <div class="info-item">
+            <small>Место действия</small>
+            <strong>США, 1998</strong>
+        </div>
+
+        <div class="info-item">
+            <small>Разработчик</small>
+            <strong>OneManArmy</strong>
+        </div>
+
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-top">
+            <span class="section-number">01 / ОБ ИГРЕ</span>
+        </div>
+
+        <div class="about-grid">
+
+            <h2 class="about-lead">
+                Новая жизнь.
+                Старые <span>проблемы.</span>
+            </h2>
+
+            <div class="about-text">
+                <p>
+                    LOWLIFE — приключенческий экшен с открытым миром.
+                    История Дэйма Кола, вора, который после первого
+                    ограбления покидает Редмонт и переезжает в тихую
+                    деревушку Харлоу.
+                </p>
+
+                <p>
+                    Здесь ему предстоит привыкнуть к новой жизни,
+                    исследовать окрестности, знакомиться с местными
+                    жителями и искать своё место вдали от прошлого.
+                </p>
+
+                <p>
+                    Открытый мир, исследование, уличные драки
+                    и физика ragdoll — всё это становится частью
+                    повседневной жизни Дэйма.
+                </p>
+
+                <p>
+                    Сможет ли он оставить прошлую жизнь позади?
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WORLD -->
+
+<section id="world">
+    <div class="container">
+
+        <div class="section-top">
+            <span class="section-number">02 / МЕСТА И ИСТОРИЯ</span>
+            <span class="section-number">TWO CHAPTERS</span>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom:45px">
+            Два места.<br>
+            Одна история.
+        </h2>
+
+        <div class="chapters">
+
+            <article class="chapter chapter-one">
+
+                <div class="chapter-top">
+                    <span>CHAPTER 01</span>
+                    <span>HARLOW</span>
+                </div>
+
+                <div class="chapter-content">
+                    <h3>Деревушка<br>Харлоу</h3>
+
+                    <p>
+                        Тихое место вдали от городской суеты.
+                        Дэйм пытается привыкнуть к новой жизни,
+                        исследует окрестности и знакомится
+                        с местными жителями.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="chapter chapter-two">
+
+                <div class="chapter-top">
+                    <span>CHAPTER 02</span>
+                    <span>REDMONT</span>
+                </div>
+
+                <div class="chapter-content">
+                    <h3>Возвращение<br>в Редмонт</h3>
+
+                    <p>
+                        Во второй главе Дэйм возвращается в небольшой
+                        городок, который когда-то покинул.
+                        Знакомые улицы, местные заведения и городская
+                        суета вновь становятся частью его жизни.
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- GAMEPLAY -->
+
+<section id="gameplay">
+    <div class="container">
+
+        <div class="section-top">
+            <span class="section-number">03 / ОСОБЕННОСТИ</span>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom:55px">
+            Мир, который<br>живёт своей жизнью.
+        </h2>
+
+        <div class="gameplay-grid">
+
+            <div class="gameplay-item">
+                <small>FEATURE / 01</small>
+                <h3>Открытый мир</h3>
+                <p>
+                    Исследуйте окрестности Харлоу,
+                    открывайте новые места и возвращайтесь
+                    на знакомые улицы Редмонта.
+                </p>
+            </div>
+
+            <div class="gameplay-item">
+                <small>FEATURE / 02</small>
+                <h3>Местные жители</h3>
+                <p>
+                    Знакомьтесь с людьми, наблюдайте за жизнью
+                    окружающего мира и ищите своё место
+                    в новой обстановке.
+                </p>
+            </div>
+
+            <div class="gameplay-item">
+                <small>FEATURE / 03</small>
+                <h3>Физика Ragdoll</h3>
+                <p>
+                    Физика взаимодействий и непредсказуемые
+                    падения добавляют происходящему
+                    собственный характер.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MEDIA -->
+
+<section id="media">
+    <div class="container">
+
+        <div class="section-top">
+            <span class="section-number">04 / МАТЕРИАЛЫ</span>
+            <span class="section-number">SCREENSHOTS & TRAILER</span>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom:40px">
+            Взгляд на LOWLIFE.
+        </h2>
+
+        <div class="media-main">
+            <span>
+                TRAILER<br><br>
+                МЕСТО ДЛЯ ВИДЕО
+            </span>
+        </div>
+
+        <div class="gallery">
+
+            <div class="gallery-item">
+                SCREENSHOT 01
+            </div>
+
+            <div class="gallery-item">
+                SCREENSHOT 02
+            </div>
+
+            <div class="gallery-item">
+                SCREENSHOT 03
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- STUDIO -->
+
+<section class="studio" id="studio">
+    <div class="container">
+
+        <div class="section-top">
+            <span class="section-number">05 / РАЗРАБОТЧИК</span>
+            <span class="section-number">INDEPENDENT STUDIO</span>
+        </div>
+
+        <div class="studio-grid">
+
+            <div class="studio-logo">
+                ONEMANARMY
+                <span>STUDIOS</span>
+            </div>
+
+            <div class="studio-description">
+
+                <p>
+                    <strong>OneManArmy Studios</strong> —
+                    независимая игровая студия, стоящая
+                    за разработкой LOWLIFE.
+                </p>
+
+                <br>
+
+                <p>
+                    Мы создаём собственные игровые миры,
+                    истории и персонажей, уделяя внимание
+                    атмосфере, деталям и игровому опыту.
+                </p>
+
+                <br>
+
+                <p>
+                    LOWLIFE — один из наших проектов.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                LOWLIFE.
+            </div>
+
+            <div class="footer-links">
+                <a href="#about">Об игре</a>
+                <a href="#world">Мир</a>
+                <a href="#studio">Студия</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 ONEMANARMY STUDIOS</span>
+            <span>LOWLIFE — UNITED STATES, 1998</span>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
